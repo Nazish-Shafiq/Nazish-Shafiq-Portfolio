@@ -1,0 +1,10 @@
+<svg width="600" height="700" viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg">
+  <rect width="600" height="700" rx="36" fill="#0f1b2e" />
+  <circle cx="300" cy="250" r="150" fill="#2dd4bf" opacity="0.2" />
+  <circle cx="300" cy="250" r="112" fill="#14253d" stroke="#2dd4bf" stroke-width="6" />
+  <path d="M220 520c24-96 156-96 180 0" fill="#2dd4bf" opacity="0.18" />
+  <circle cx="300" cy="250" r="80" fill="#f5c16c" />
+  <path d="M240 260c0-70 120-70 120 0" fill="#0d1b2f" />
+  <rect x="220" y="355" width="160" height="120" rx="24" fill="#e6eef9" />
+  <text x="300" y="625" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="34" fill="#e6eef9">Nazish Shafiq</text>
+</svg>

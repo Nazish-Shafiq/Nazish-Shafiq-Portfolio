@@ -1,0 +1,35 @@
+Nazish Shafiq
+Computer Science Graduate | Frontend Developer
+
+Contact
+Phone: 03190591306
+Email: nazishshafiq133@gmail.com
+Portfolio: https://nazishshafiq-portfolio.netlify.app/
+LinkedIn: https://www.linkedin.com/in/nazish-shafiq-278946295
+GitHub: https://github.com/Nazish-Shafiq
+
+Summary
+Computer Science Graduate (2025) with hands-on experience in Frontend Development and Software Development through training at Zero Vertical Lab and industry exposure at JS Bank. Skilled in React.js, JavaScript, HTML, CSS, REST API integration, SQL, and PostgreSQL. Experienced in developing responsive web applications, collaborating in team environments, and solving technical challenges.
+
+Education
+- Bachelor of Computer Science - Virtual University of Pakistan (2021 - Oct 2025)
+- Web & App Development - Saylani Mass Training Program (2025 - Ongoing)
+
+Skills
+Frontend: HTML5, CSS3, JavaScript (ES6+), React.js, Bootstrap
+Tools: Git, GitHub, Netlify, Figma
+Database: SQL, PostgreSQL
+Design: Canva
+Soft Skills: Communication, Problem-Solving, Team Collaboration, Time Management, Teaching
+
+Experience
+- Frontend Developer Intern | JS Bank | Feb 2026 - April 2026
+- Trainee Developer | Zero Vertical Lab
+
+Projects
+- Full-Stack E-Commerce Website
+- DevConnect
+- Portfolio Website
+- Calculator
+- Down Website
+- Bank Account Manager
