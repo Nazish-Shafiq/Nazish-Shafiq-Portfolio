@@ -44,6 +44,7 @@ export const projects = [
     problem: 'Coordinate parcel operations while giving different roles clear, secure workflows.',
     contribution: 'Designed and developed the full-stack application experience, API integrations, role-based workflows, AI chatbot, and machine learning delivery prediction.',
     features: ['Parcel booking and automatic tracking numbers', 'Courier assignment and shipment tracking', 'Hub and route management', 'JWT authentication and role-based access', 'RAG chatbot with Groq API', 'ML.NET on-time/delayed delivery prediction'],
+    repository: 'https://github.com/Nazish-Shafiq/CourierParcelTrackingSystem',
   },
   {
     title: 'IT Helpdesk Ticketing System',
@@ -52,6 +53,7 @@ export const projects = [
     problem: 'Simplify IT support workflows across requesters and support teams.',
     contribution: 'Built a role-oriented ticketing experience and backend architecture for secure, trackable support operations.',
     features: ['Ticket creation, assignment and status tracking', 'Comments and attachments', 'Ticket history and reopening', 'Role-based dashboards', 'Secure password hashing', 'Smart category and priority recommendations'],
+    repository: 'https://github.com/Nazish-Shafiq/Final-ITHELPDESK',
   },
   {
     title: 'Full-Stack E-Commerce Website',

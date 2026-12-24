@@ -15,6 +15,21 @@ const fadeUp = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.55 } },
 }
 
+const chatbotMessages = [
+  { role: 'user', text: 'What is RAG?' },
+  { role: 'bot', text: 'It finds relevant text in your documents, then uses it to write an answer.' },
+  { role: 'user', text: 'What did Nazish use to build it?' },
+  { role: 'bot', text: 'A simple RAG pipeline, with Docker.' },
+]
+
+function GitHubIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+      <path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.23c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.57-.29-5.27-1.28-5.27-5.71 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.44-2.71 5.41-5.29 5.7.42.36.79 1.07.79 2.16v3.2c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .7Z" />
+    </svg>
+  )
+}
+
 function SectionHeading({ eyebrow, title, text }) {
   return (
     <motion.div className="section-heading" variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.35 }}>
@@ -30,6 +45,9 @@ function App() {
   const [activeSection, setActiveSection] = useState('about')
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
   const [status, setStatus] = useState({ type: '', message: '' })
+  const [visibleChatMessages, setVisibleChatMessages] = useState(() =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ? chatbotMessages.length : 0,
+  )
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -37,6 +55,19 @@ function App() {
     }, { rootMargin: '-35% 0px -55%', threshold: 0 })
     document.querySelectorAll('main section[id]').forEach((section) => observer.observe(section))
     return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined
+    }
+
+    const delays = [500, 1400, 2300, 3200]
+    const timers = delays.map((delay, index) => window.setTimeout(
+      () => setVisibleChatMessages(index + 1),
+      delay,
+    ))
+    return () => timers.forEach((timer) => window.clearTimeout(timer))
   }, [])
 
   const scrollTo = (id) => {
@@ -76,28 +107,31 @@ function App() {
       <main>
         <section className="hero-section" id="top">
           <motion.div className="hero-copy" initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-            <div className="availability"><span /> Available for opportunities</div>
-            <h1>Building reliable digital products<span> with purpose.</span></h1>
-            <p className="hero-name">Nazish Shafiq · Full-Stack Software Engineer</p>
-            <p className="hero-summary">I develop React.js experiences, ASP.NET Core APIs, SQL-backed systems, and AI-powered applications using RAG.</p>
+            <h1>Hi, I’m Nazish. I build full-stack web applications.</h1>
+            <p className="hero-role">Full-Stack Software Engineer</p>
+            <p className="hero-summary">I create React.js interfaces, ASP.NET Core APIs and SQL-backed systems. I’ve also built a simple RAG chatbot using Docker.</p>
             <div className="hero-actions">
               <button className="primary-button" onClick={() => scrollTo('projects')}>View My Work <ArrowRight size={18} /></button>
               <a className="secondary-button" href="/documents/Nazish_Shafiq_CV%20(3).pdf" download="Nazish_Shafiq_CV (3).pdf"><Download size={18} /> Download CV</a>
-              <button className="secondary-button" onClick={() => scrollTo('contact')}>Contact Me</button>
             </div>
           </motion.div>
-          <motion.div className="hero-visual" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.15 }}>
-            <div className="code-window">
-              <div className="window-bar"><i /><i /><i /></div>
-              <div className="code-line"><b>const</b> engineer = {'{'}</div>
-              <div className="code-line indent">name: <em>&apos;Nazish Shafiq&apos;</em>,</div>
-              <div className="code-line indent">stack: [<em>&apos;React&apos;</em>, <em>&apos;.NET&apos;</em>, <em>&apos;AI&apos;</em>],</div>
-              <div className="code-line indent">focus: <em>&apos;quality products&apos;</em></div>
-              <div className="code-line">{'}'}</div>
+          <motion.div className="chatbot-panel" aria-label="RAG chatbot preview" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15 }}>
+            <div className="chatbot-header">
+              <div className="chatbot-mark" aria-hidden="true">R</div>
+              <div>
+                <h2>RAG chatbot preview</h2>
+                <span>Scripted demo</span>
+              </div>
             </div>
-            <div className="tech-pill pill-one">React.js</div>
-            <div className="tech-pill pill-two">ASP.NET Core</div>
-            <div className="tech-pill pill-three">RAG / AI</div>
+            <div className="chatbot-messages" aria-live="polite">
+              {chatbotMessages.slice(0, visibleChatMessages).map((message, index) => (
+                <div className={`chat-message ${message.role}`} key={`${message.role}-${index}`}>
+                  <span>{message.role === 'user' ? 'You' : 'RAG bot'}</span>
+                  <p>{message.text}</p>
+                </div>
+              ))}
+            </div>
+            <p className="chatbot-note">Scripted demo of the project</p>
           </motion.div>
         </section>
 
@@ -157,7 +191,13 @@ function App() {
                 <div className="stack">{project.stack}</div>
                 <div className="project-actions">
                   {project.live && <a className="primary-button" href={project.live} target="_blank" rel="noreferrer">Live demo <ExternalLink size={16} /></a>}
-                  <span className="repo-note">Repository link available on request</span>
+                  {project.repository ? (
+                    <a className="github-button" href={project.repository} target="_blank" rel="noopener noreferrer">
+                      <GitHubIcon /> View GitHub Repository
+                    </a>
+                  ) : (
+                    <span className="repo-note">Repository link available on request</span>
+                  )}
                 </div>
               </motion.article>
             ))}
